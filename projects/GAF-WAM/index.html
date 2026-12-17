@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050910">
+<title>GAF-WAM — Geometry-Aligned Features for Direct Geometric Conditioning within the Action Expert in World Action Models</title>
+<meta name="description" content="GAF-WAM directly conditions the action expert on observed and predicted geometry. Explore the dual-arm box-folding experiment, feature evolution and simulation results.">
+<link rel="icon" href="static/images/mark.svg">
+<link rel="preload" href="static/images/cloud.webp" as="image">
+<link rel="stylesheet" href="static/css/style-v9.css">
+<script defer src="static/js/examples-v9.js"></script>
+<script defer src="static/js/fold-previews-v4.js"></script>
+<script defer src="static/js/links.js"></script>
+<script defer src="static/js/playback-v9.js"></script>
+<script defer src="static/js/page-v9.js"></script>
+<script defer src="static/js/cloud-data.js"></script>
+<script defer src="static/js/pointcloud.js"></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+<!-- GitHub mark from Simple Icons, CC0 -->
+<symbol id="github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="m5 2 13 8-13 8z"/></symbol>
+<symbol id="pause" viewBox="0 0 20 20"><path stroke-width="3.8" d="M6 3v14M14 3v14"/></symbol>
+<symbol id="ext" viewBox="0 0 20 20"><path d="M4 16 16 4H6m10 0v10"/></symbol>
+<symbol id="full" viewBox="0 0 20 20"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></symbol>
+<symbol id="again" viewBox="0 0 20 20"><path d="M3 4v5h5M3 9a7 7 0 1 1 1 5"/></symbol>
+<symbol id="copy" viewBox="0 0 20 20"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M3 13H2V2h11v1"/></symbol>
+<symbol id="next" viewBox="0 0 20 20"><path d="M2 10h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 20 20"><path d="m4 4 12 12M4 16 16 4"/></symbol>
+</svg>
+<a class="skip" href="#fold">Skip to experiments</a>
+<header class="wrap bar">
+<a class="brand" href="#top"><img src="static/images/mark.svg" width="33" height="33" alt="">GAF-WAM</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+<nav id="nav" aria-label="Sections"><a href="#intro">Intro</a><a href="#method">Method</a><a href="#simulation">Simulation</a><a href="#real">Real world</a><a href="#robustness">Robustness</a><a href="#citation">Citation <svg><use href="#ext"/></svg></a></nav>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="project">
+ <div class="hero-text">
+  <div class="kind micro">World Action Model</div>
+  <h1 id="project">GAF<span>-</span>WAM</h1>
+  <p class="title">Geometry-Aligned Features for Direct<br class="desk"> Geometric Conditioning within the<br class="desk"> Action Expert in World Action Models</p>
+ </div>
+ <div class="byline">
+  <p class="authors"><span>Ying Chai*¹</span> <span>Chenghong Li*¹</span> <span>Yu Li²·³</span> <span>Rong Zhang¹</span><br> <span>Yushuo Chen¹</span> <span>Kaida Shi³</span> <span>Wei Min³</span> <span>Yebin Liu¹†</span></p>
+  <p class="org"><span>¹ Tsinghua University</span> <span>² Beihang University</span> <span>³ Shadow AI</span></p>
+ </div>
+ <div class="actions">
+  <a class="pill primary" data-link="paper" role="link" aria-disabled="true" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Read paper</a>
+  <a class="pill" data-link="code" role="link" aria-disabled="true" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg><span>Code <span class="coming-soon">(Coming Soon)</span></span></a>
+ </div>
+ <figure class="viewer">
+  <div class="cloud-visual"><img src="static/images/cloud.webp" class="still" alt="Blue point cloud of a pair of grippers folding an orange cardboard box" fetchpriority="high"><canvas id="points" aria-hidden="true"></canvas></div>
+  <div class="view-meta micro"><span>01　/　Fold Box</span><span>High View　·　Frame 0650</span></div>
+  <div id="orbit" tabindex="0" role="group" aria-label="3D point cloud. Drag or use arrow keys to rotate. Click or press Space to pause or resume. Double-click or press Home to reset." title="Drag to rotate · Click to pause or resume · Double-click to reset"></div>
+  <svg class="flap" viewBox="0 0 958 746" aria-hidden="true"><circle cx="463" cy="493" r="10"/><circle cx="463" cy="493" r="3.8" fill="currentColor"/><path d="M470 500 560 593H650"/><text x="662" y="598">BOX FLAP</text></svg>
+ </figure>
+ <a class="explore micro" href="#fold"><svg><use href="#next"/></svg>Explore the sequence</a>
+</section>
+<section id="fold" class="wrap section">
+ <div class="micro">01　 /　 Real world　 /　 Fold Box</div>
+ <div class="fold-heading"><div><h2>From flat cardboard to a packed box</h2>
+ <p class="intro">Two arms work through ten stages. They fold the panels, place a pumpkin inside, secure both corners of the lid and move the closed box to its destination.</p></div>
+ <svg class="box-sketch" viewBox="0 0 340 100" aria-hidden="true">
+ <g stroke="#8fd8ff" stroke-linejoin="round" fill="#102337" stroke-width="1.25">
+ <path d="m16 44 22-12 34 16-22 12zM16 44 1 37l22-12 15 7M38 32l16-10 34 16-16 10M72 48l17 8-22 12-17-8"/>
+ <path d="m16 44-16 10 34 16 16-10" stroke="#ffae5d" fill="#312317"/>
+ <path d="m135 41 30-17 39 17-29 19zM135 41l40 19v22l-35-17zM175 60l29-19-4 24-25 17zM135 41l-3-20 29-15 4 18"/>
+ <path stroke="#ffae5d" fill="#4e331e" d="M165 24l4-22 40 17-5 22z"/>
+ <path d="m269 47 27-16 41 17-27 17zM269 47v23l41 18V65zM310 65l27-17v23l-27 17z"/>
+ <path stroke="#ffae5d" fill="#4e331e" d="m269 47 27-16 41 17-27 17z"/>
+ <path stroke="#58718a" fill="none" d="M96 49h22l-6-6m6 6-6 6M223 49h24l-6-6m6 6-6 6"/></g></svg></div>
+ <div class="player" id="fold-player">
+  <button class="cinema" aria-label="Play the full folding sequence"><video id="fold-video" playsinline muted preload="none" poster="static/images/fold-91.jpg" data-src="video/fold.mp4"></video>
+   <svg class="annotations" viewBox="0 0 1312 546" aria-hidden="true">
+   <g stroke="#ffae5d"><circle cx="530" cy="319" r="11"/><circle fill="#ffae5d" cx="530" cy="319" r="3"/><path d="M520 319 449 390H284"/></g>
+   <g stroke="#8fd8ff"><circle cx="821" cy="365" r="11"/><circle fill="#8fd8ff" cx="821" cy="365" r="3"/><path d="M832 365 882 415H968"/></g>
+   <rect x="174" y="374" width="123" height="32" rx="4"/><text x="235" y="395" fill="#ffae5d">FOLD PANEL</text><rect x="961" y="399" width="149" height="32" rx="4"/><text x="1035" y="420" fill="#8fd8ff">HOLD IN PLACE</text>
+   </svg><span class="shot-label">01 / 10 · Pull the box closer</span>
+  </button>
+  <div class="transport"><button class="round toggle" aria-label="Play sequence"><svg><use href="#play"/></svg></button><output>00:00</output><input type="range" aria-label="Seek in folding video" min="0" max="240" step="0.01" value="0" style="--pos:0%"><span>04:00</span><button class="speed" aria-label="Change playback speed" title="Change speed">1×</button><button class="expand" aria-label="Watch full frame" title="Watch full frame"><svg><use href="#full"/></svg></button></div>
+ </div>
+ <div class="stage-rail">
+  <button class="round prev" aria-label="Show earlier stages" aria-controls="fold-stages" disabled><svg><use href="#next"/></svg></button>
+  <div id="fold-stages" class="chapter-list" role="group" aria-label="Ten stages of box folding"></div>
+  <button class="round next" aria-label="Show later stages" aria-controls="fold-stages"><svg><use href="#next"/></svg></button>
+ </div>
+ <div class="row-title cameras-heading"><h3>Four cameras, one moment</h3><p>Move through the sequence from any viewpoint.</p></div>
+ <div class="cameras"></div>
+ <video id="cams-video" data-src="video/cameras50.mp4" preload="none" playsinline muted hidden></video>
+ <div id="cam-controls" class="transport"><button class="round toggle" aria-label="Play synchronized views"><svg><use href="#play"/></svg></button><input aria-label="Synchronized frame number" type="range" min="0" max="2815" step="1" value="0" style="--pos:0%"><output>0000 / 2815</output></div>
+</section>
+<section class="wrap section" id="intro" aria-labelledby="intro-heading">
+ <div class="micro">02　 /　 Introduction</div>
+ <h2 id="intro-heading">Where does geometry enter the policy?</h2>
+ <p class="intro">Video models learn to predict appearance, but robot actions depend on 3D relationships that video features encode only implicitly. Spatial Forcing uses current geometry as auxiliary supervision, while WAM4D uses future depth. GAF-WAM bridges prediction and control by feeding <span class="observed">current geometry</span> and <span class="predicted">predicted future geometry</span> directly to the action expert. Action supervision refines the predicted features to capture changing contacts and relative poses.</p>
+ <figure class="comparison-figure" aria-label="How three policies use geometry">
+  <div class="method-key policy-key">
+   <span>Current geometry</span><span>Predicted geometry</span><span>Auxiliary supervision</span>
+   <a href="static/images/intro.svg" target="_blank" rel="noopener">Full diagram <svg aria-hidden="true"><use href="#full"/></svg></a>
+  </div>
+  <div class="policies">
+   <div class="policy">
+    <h3>Spatial Forcing</h3>
+    <img src="static/images/intro-spatial.svg" width="336" height="270" alt="Frozen VGGT features from the current observation supervise the VLM backbone. The backbone feeds the action expert.">
+    <p>Aligns the VLM’s visual features with VGGT features of the current scene.</p>
+   </div>
+   <div class="policy">
+    <h3>WAM4D</h3>
+    <img src="static/images/intro-wam4d.svg" width="336" height="270" alt="An auxiliary depth head supervises the video backbone. Only the backbone connects to the action expert.">
+    <p>Trains the video backbone to predict future depth through an auxiliary head.</p>
+   </div>
+   <div class="policy ours">
+    <h3>GAF-WAM <small>Ours</small></h3>
+    <img src="static/images/intro-gaf.svg" width="420" height="270" alt="The video backbone connects to the action expert. The Geometry Adapter and frozen VGGT also feed two parallel cross-attention layers directly inside the action expert.">
+    <p>The action expert attends to current and predicted geometry in parallel as it generates actions.</p>
+   </div>
+  </div>
+ </figure>
+</section>
+<div class="band"><section class="wrap section" id="method">
+ <div class="micro">03　 /　 Method</div>
+ <h2>How geometry guides action</h2>
+ <p class="intro">Frozen VGGT encodes the current scene. The Geometry Adapter predicts future geometry directly from the video expert’s hidden states. The action expert attends to both sets of tokens in parallel.</p>
+ <figure class="method-diagram">
+  <div class="method-key"><span>Current geometry</span><span>Predicted geometry</span><span>Stage 1 only</span>
+   <a href="static/images/architecture.svg" target="_blank" rel="noopener">Full diagram <svg><use href="#full"/></svg></a>
+  </div>
+  <div class="method-view">
+   <picture><source media="(max-width:720px)" srcset="static/images/architecture-portrait.svg"><img loading="lazy" src="static/images/architecture.svg" alt="The Video Expert passes its final hidden states to a separate two-MLP Geometry Adapter. A shared spatial reader converts observed and predicted features into tokens. At action blocks 12, 18 and 24, two cross-attention branches update the action tokens by residual addition. A frozen future VGGT teacher provides supervision only in stage 1."></picture>
+  </div>
+ </figure>
+ <div class="stages"><div><strong><small>Stage 1</small> Geometry alignment</strong><p>Only the Geometry Adapter trains. It learns the direction and magnitude of future features from a frozen VGGT teacher.</p></div><div><strong><small>Stage 2</small> Joint training</strong><p>The video and action experts train alongside the adapter, spatial reader and cross-attention layers. Only action and video losses remain.</p></div></div>
+</section></div>
+<section class="wrap section" id="features">
+ <div class="micro">04　 /　 Feature evolution</div><h2>What changes during training?</h2>
+ <p class="intro">Red marks regions whose features are most similar to the gripper query. Both variants start from the same initialization. GAF-WAM drops the alignment loss in Stage 2.</p>
+ <div class="feature-key"><span class="query">Gripper query</span><span class="scale">Cosine similarity <span>−1</span><i></i><span>+1</span></span></div>
+ <div class="feature-pair">
+  <div id="feature-libero" class="feature-group"></div>
+  <div id="feature-robotwin" class="feature-group"></div>
+ </div>
+</section>
+<section class="wrap section" id="simulation">
+ <div class="micro">05　 /　 Results　 /　 Simulation</div>
+ <div class="row-title"><h2>Simulation benchmarks</h2><p>Mean success rate</p></div>
+ <div class="benchmarks">
+  <article id="libero"><h3>LIBERO <strong>99.15%</strong></h3></article>
+  <article id="robotwin"><h3>RoboTwin 2.0 <strong>92.37%</strong></h3></article>
+ </div>
+</section>
+<div class="band"><section class="wrap section" id="real">
+ <div class="micro">06　 /　 Results　 /　 Real world</div>
+ <div class="row-title"><h2>Bimanual manipulation</h2><p>AgileX dual-arm robot　/　20 trials per task</p></div>
+ <div class="trials"></div>
+ <p class="note">Partial Completion Score (PCS) averages the progress reached across all trials, including unfinished attempts.</p>
+</section></div>
+<section class="wrap section" id="robustness">
+ <div class="micro">07　 /　 Simulation + real world</div>
+ <h2>Robustness Test</h2><p class="intro">The target moves as the gripper approaches. Follow each example from the original position to the next action.</p>
+ <div class="robust-grid"><div class="robust-key"><small class="video-key">Playback</small><small>01　Before</small><small>02　Target moves</small><small>03　Recovery</small></div></div>
+</section>
+<section class="wrap section" id="citation">
+ <div class="micro">08　 /　 Paper　 /　 Citation</div>
+ <div class="row-title"><h2>Cite GAF-WAM</h2><button id="copy-button"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+ <pre tabindex="0"><code id="bib"><b>@misc</b>{chai_gaf_wam,
+  <span>title</span>  = {{GAF-WAM}: Geometry-Aligned Features for Direct Geometric Conditioning
+            within the Action Expert in World Action Models},
+  <span>author</span> = {Chai, Ying and Li, Chenghong and Li, Yu and Zhang, Rong and
+            Chen, Yushuo and Shi, Kaida and Min, Wei and Liu, Yebin}
+}</code></pre>
+ <div class="credits"><p>Ying Chai*¹　 Chenghong Li*¹　 Yu Li²·³　 Rong Zhang¹　 Yushuo Chen¹　 Kaida Shi³　 Wei Min³　 Yebin Liu¹†</p><div><p>¹ Tsinghua University　 ² Beihang University　 ³ Shadow AI</p><p>* Equal contribution　 † Corresponding author</p></div></div>
+</section>
+</main>
+<footer class="bar wrap"><a class="brand" href="#top"><img src="static/images/mark.svg" width="26" height="26" alt="">GAF-WAM</a><a href="GAF-WAM.pdf" target="_blank" rel="noopener">Paper</a><a href="#top">Back to top <svg><use href="#next"/></svg></a></footer>
+<dialog id="theater" aria-labelledby="film-title">
+ <div class="dialog-head">
+  <h4 id="film-title" aria-live="polite"></h4>
+  <div id="film-examples" role="group" aria-label="Videos in this subset" hidden>
+   <small></small>
+   <button class="round prev" aria-label="Previous video"><svg aria-hidden="true"><use href="#next"/></svg></button>
+   <button class="round next" aria-label="Next video"><svg aria-hidden="true"><use href="#next"/></svg></button>
+  </div>
+  <button aria-label="Close video" class="round close"><svg><use href="#close"/></svg></button>
+ </div>
+ <div id="film-body"></div>
+</dialog>
+</body></html>
