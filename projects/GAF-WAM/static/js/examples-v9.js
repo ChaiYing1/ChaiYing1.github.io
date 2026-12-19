@@ -1560,7 +1560,7 @@ const experiments = {
    {
     "id": "spatial-03",
     "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
-    "title": "Move the bowl beside the ramekin to the plate",
+    "title": "Move the black bowl between the plate and the ramekin onto the plate.",
     "poster": "static/images/spatial-03.jpg",
     "film": "spatial-03"
    },
