@@ -9,7 +9,12 @@ function autoPlay(v){
 byId('demo').onclick=e=>{
   e.preventDefault();
   if(!movie.hasAttribute('src'))movie.src=movie.dataset.src;
-  demo.showModal();autoPlay(movie);
+  demo.showModal();
+  movie.muted=false;
+  movie.play().catch(error=>{
+    // Direct #Demo links may need a user gesture on the native player.
+    if(error.name==='NotAllowedError' && demo.open)movie.focus();
+  });
 };
 byId('close').onclick=()=>demo.close();
 demo.addEventListener('click',e=>{if(e.target===demo)demo.close()});
