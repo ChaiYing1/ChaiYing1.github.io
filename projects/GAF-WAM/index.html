@@ -92,7 +92,7 @@
  <div id="cam-controls" class="transport"><button class="round toggle" aria-label="Play synchronized views"><svg><use href="#play"/></svg></button><input aria-label="Synchronized frame number" type="range" min="0" max="2815" step="1" value="0" style="--pos:0%"><output>0000 / 2815</output></div>
 </section>
 <section class="wrap section" id="intro" aria-labelledby="intro-heading">
- <div class="micro">02　 /　 Introduction</div>
+ <div class="micro">Introduction</div>
  <h2 id="intro-heading">Where does geometry enter the policy?</h2>
  <p class="intro">Video models learn to predict appearance, but robot actions depend on 3D relationships that video features encode only implicitly. Spatial Forcing uses current geometry as auxiliary supervision, while WAM4D uses future depth. GAF-WAM bridges prediction and control by feeding <span class="observed">current geometry</span> and <span class="predicted">predicted future geometry</span> directly to the action expert. Action supervision refines the predicted features to capture changing contacts and relative poses.</p>
  <figure class="comparison-figure" aria-label="How three policies use geometry">
@@ -120,7 +120,7 @@
  </figure>
 </section>
 <div class="band"><section class="wrap section" id="method">
- <div class="micro">03　 /　 Method</div>
+ <div class="micro">Method</div>
  <h2>How geometry guides action</h2>
  <p class="intro">Frozen VGGT encodes the current scene. The Geometry Adapter predicts future geometry directly from the video expert’s hidden states. The action expert attends to both sets of tokens in parallel.</p>
  <figure class="method-diagram">
@@ -134,7 +134,7 @@
  <div class="stages"><div><strong><small>Stage 1</small> Geometry alignment</strong><p>Only the Geometry Adapter trains. It learns the direction and magnitude of future features from a frozen VGGT teacher.</p></div><div><strong><small>Stage 2</small> Joint training</strong><p>The video and action experts train alongside the adapter, spatial reader and cross-attention layers. Only action and video losses remain.</p></div></div>
 </section></div>
 <section class="wrap section" id="features">
- <div class="micro">04　 /　 Feature evolution</div><h2>What changes during training?</h2>
+ <div class="micro">Feature evolution</div><h2>What changes during training?</h2>
  <p class="intro">Red marks regions whose features are most similar to the gripper query. Both variants start from the same initialization. GAF-WAM drops the alignment loss in Stage 2.</p>
  <div class="feature-key"><span class="query">Gripper query</span><span class="scale">Cosine similarity <span>−1</span><i></i><span>+1</span></span></div>
  <div class="feature-pair">
@@ -143,7 +143,7 @@
  </div>
 </section>
 <section class="wrap section" id="simulation">
- <div class="micro">05　 /　 Results　 /　 Simulation</div>
+ <div class="micro">Simulation</div>
  <div class="row-title"><h2>Simulation benchmarks</h2><p>Mean success rate</p></div>
  <div class="benchmarks">
   <article id="libero"><h3>LIBERO <strong>99.15%</strong></h3></article>
@@ -151,13 +151,13 @@
  </div>
 </section>
 <div class="band"><section class="wrap section" id="real">
- <div class="micro">06　 /　 Results　 /　 Real World</div>
+ <div class="micro">Real World</div>
  <div class="row-title"><h2>Bimanual manipulation</h2><p>AgileX dual-arm robot　/　20 trials per task</p></div>
  <div class="trials"></div>
  <p class="note">Partial Completion Score (PCS) averages the progress reached across all trials, including unfinished attempts.</p>
 </section></div>
 <section class="wrap section" id="robustness">
- <div class="micro">07　 /　 Simulation + Real World</div>
+ <div class="micro">Robustness</div>
  <h2>Robustness Test</h2><p class="intro">The target moves as the gripper approaches. Follow each example from the original position to the next action.</p>
  <div class="robust-grid"><div class="robust-key"><small class="video-key">Playback</small><small>01　Before</small><small>02　Target moves</small><small>03　Recovery</small></div></div>
 </section>
