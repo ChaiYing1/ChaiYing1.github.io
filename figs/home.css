@@ -140,10 +140,9 @@ main h2 {
 .bio a:hover { text-decoration: underline; text-underline-offset: .15em; }
 
 /* Masthead */
-.masthead, .location, nav, footer, .affiliation { display: flex; align-items: center; }
+.masthead, nav, footer, .affiliation { display: flex; align-items: center; }
 .masthead { position: relative; min-height: 6.125rem; padding-top: .7rem; border-bottom: 1px solid var(--ink); }
-.location { flex: none; gap: 1.13rem; font: italic 1.3125rem/1 var(--serif); letter-spacing: -.016em; }
-.location .mark { width: 3.5rem; }
+.location { flex: none; font: italic 1.3125rem/1 var(--serif); letter-spacing: -.016em; }
 nav { margin-left: auto; gap: clamp(1.6rem, 3.35vw, 3.08rem); font: 500 1.03rem/1.4 var(--sans); letter-spacing: -.013em; }
 nav a { padding: .65rem 0; }
 .menu-toggle { display: none; }
@@ -296,7 +295,6 @@ h3 { font: 500 clamp(1.46rem, 1.98vw, 1.78rem)/1.19 var(--serif); letter-spacing
 }
 #honors em { color: var(--accent); }
 footer { padding: 1.25rem 0 1.45rem; gap: 1.45rem; font: 400 .96rem/1.5 var(--sans); color: var(--quiet); letter-spacing: -.01em; }
-footer .mark { width: 2.625rem; }
 .back { margin-left: auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--accent); flex: none; }
 .back svg { height: 1.62rem; width: 1.62rem; }
 .back:hover { color: var(--ink); }
@@ -312,8 +310,7 @@ body:has(dialog[open]) { overflow: hidden; }
   :root { --margin: 5vw; }
   .masthead { min-height: 5.4rem; }
   nav { gap: 2.1vw; font-size: 1rem; }
-  .location { font-size: 1.2rem; gap: .9rem; }
-  .location .mark { width: 3rem; }
+  .location { font-size: 1.2rem; }
   #honors ul { font-size: 1.19rem; }
 }
 @media (max-width: 69rem) {
@@ -345,8 +342,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 50rem) {
   .masthead { min-height: 4.56rem; padding: .25rem 0 0; flex-wrap: wrap; justify-content: space-between; }
-  .location { gap: .78rem; font-size: 1.055rem; }
-  .location .mark { width: 2.625rem; }
+  .location { font-size: 1.055rem; }
   .menu-toggle {
     display: grid;
     width: 2.75rem;
@@ -408,7 +404,6 @@ body:has(dialog[open]) { overflow: hidden; }
   #honors li { padding-left: 1.48rem; text-wrap: pretty; }
   #honors li + li { margin-top: 1.07rem; }
   footer { gap: .4rem; padding-block: 1.38rem 1.65rem; font-size: .875rem; }
-  footer .mark { display: none; }
   .back { margin-inline: auto -.4rem; width: 2.25rem; }
 }
 @media (max-width: 32rem) {
