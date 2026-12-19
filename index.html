@@ -1,131 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-	<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=UA-0.872831425-0.8"></script>
-	<script>
-	window.dataLayer = window.dataLayer || [];
-	function gtag(){dataLayer.push(arguments);}
-	gtag('js', new Date());
-
-	gtag('config', 'UA-0.872831425-0.8');
-	</script> -->
-
-	<!-- <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> -->
-
-	<meta content="en-us" http-equiv="Content-Language">
-	<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-	<title>Ying Chai</title>
-	<meta charset="utf-8">
-	<style type="text/css">
-		body {font-family: Calibri}
-		a {text-decoration:none}
-		a:any-link{color: darkred}
-　　 	a:link{color:darkred;}
-		a:visited{color:darkred;}
-        /* a:hover{color:darkorange;} */
-
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ee">
+  <meta name="author" content="Ying Chai">
+  <meta name="description" content="My research spans embodied AI, robotics, 3D vision and video generation.">
+  <title>Ying Chai</title>
+  <link rel="canonical" href="https://chaiying1.github.io/">
+  <link rel="icon" href="figs/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="figs/home.css">
+  <script src="figs/home.js" defer></script>
 </head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 20 20">
+      <path d="M3.75 16.25 16.25 3.75m-12 0h12v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 16 16">
+      <path d="M8 .5v15M.5 8h15M2.7 2.7l10.6 10.6M2.7 13.3 13.3 2.7" fill="none" stroke="currentColor" stroke-width="1.35"/>
+    </symbol>
+  </svg>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="location">
+        <img class="mark" src="figs/mark.svg" width="56" height="48" alt="">
+        Beijing, China
+      </div>
+      <button type="button" class="menu-toggle" aria-controls="sections" aria-expanded="false" aria-label="Menu" hidden>
+        <span></span><span></span>
+      </button>
+      <nav id="sections" aria-label="Sections">
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#honors">Awards</a>
+      </nav>
+    </header>
+    <main>
+      <section id="table1" class="intro" aria-labelledby="name">
+        <div class="portrait">
+          <img src="figs/me.jpg" width="1279" height="1527" alt="Ying Chai" fetchpriority="high">
+        </div>
+        <h1 id="name">Ying <em>Chai</em></h1>
+        <div class="credentials">
+          <div class="affiliation">
+            <span>Ph.D. student</span>
+            <svg aria-hidden="true"><use href="#star"/></svg>
+            <span>Tsinghua University</span>
+          </div>
+          <a class="email external" href="mailto:chaiy25@mails.tsinghua.edu.cn"><span>Email:<span class="address">chaiy25@mails.tsinghua.edu.cn</span></span><svg aria-hidden="true"><use href="#out"/></svg></a>
+          <div class="contacts">
+            <a class="external" href="https://scholar.google.com/citations?user=z9-zjGMAAAAJ" target="_blank" rel="noopener">Google Scholar<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="external" href="https://github.com/ChaiYing1" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="external" id="wechat-link" href="figs/wechat.jpg" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="wechat">WeChat<svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="bio">
+          <p>I am a 2nd-year Ph.D. student from <span class="together">Tsinghua University,</span> <span class="together">advised by</span> <span class="together">Prof. <a href="https://liuyebin.xyz/" target="_blank" rel="noopener">Yebin Liu</a>.</span> Previously, I received my <span class="together">bachlor's degree</span> at <span class="together">Nankai University.</span></p>
+          <p>My research spans embodied AI, robotics, 3D vision and video generation. I am particularly interested in exploring <strong>action representations</strong> and how they can be more effectively integrated with vision inputs, with a recent focus on studying <strong>World Action Models</strong> for embodied AI systems.</p>
+        </div>
+      </section>
 
+      <section id="news" aria-labelledby="news-heading">
+        <h2 id="news-heading">News</h2>
+        <time datetime="2026-01">[January, 2026]</time>
+        <p><a href="https://ChaiYing1.github.io/projects/GAF/" target="_blank" rel="noopener"><strong>GAF</strong> accepted to <strong>ICRA 2026</strong>!</a></p>
+      </section>
 
-<body style="width:80%;margin:auto; zoom:1.2;" bgcolor="#FFFFFF">
-	<table border="0" id="table1" style="margin-left: 8px">
-		<tbody>
-			<tr>
-				<td width="323">
-					<p align="center"><font face="Calibri"><img border="0" src="figs/me.jpg" height="224"></font></p>
-				</td>
-				<td >
-					<p ><font style="font-size: 26pt;">&nbsp;Ying Chai<span lang="zh-cn"></span></font></p>
+      <section id="publications" aria-labelledby="papers-heading">
+        <h2 id="papers-heading">Publications and Manuscripts</h2>
+        <article aria-labelledby="gaf-title">
+          <div class="thumbnail">
+            <a href="https://ChaiYing1.github.io/projects/GAF/" target="_blank" rel="noopener" aria-label="GAF project">
+              <img src="figs/GAF.jpg" alt="GAF" width="1920" height="1080" loading="lazy">
+            </a>
+          </div>
+          <div class="citation">
+            <h3 id="gaf-title"><a href="https://ChaiYing1.github.io/projects/GAF/" target="_blank" rel="noopener">GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation</a></h3>
+            <p class="authors"><strong>Ying Chai*</strong>, <span>Litao Deng*</span>, <span>Ruizhi Shao</span>, <span>Jiajun Zhang</span>, <span>Kangchen Lv</span>, <span>Liangjun Xing</span>, <span>Xiang Li</span>, <span>Hongwen Zhang</span>, <span>Yebin Liu</span> <span class="together">(* equal contribution)</span></p>
+            <p class="venue">International Conference on Robotics &amp; Automation <span class="together">(<strong>ICRA</strong>), 2026.</span></p>
+          </div>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2506.14135" target="_blank" rel="noopener" aria-label="GAF paper">Paper<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://ChaiYing1.github.io/projects/GAF/" target="_blank" rel="noopener" aria-label="GAF project">Project<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/ChaiYing1/GAF" target="_blank" rel="noopener" aria-label="GAF code">Code<svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </article>
+        <article aria-labelledby="wam-title">
+          <div class="thumbnail motion">
+            <a href="https://ChaiYing1.github.io/projects/GAF-WAM/" target="_blank" rel="noopener" aria-label="GAF-WAM project">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="figs/GAF-WAM.png">
+                <img id="cloud" src="figs/GAF-WAM.gif" alt="GAF-WAM" loading="lazy" width="680" height="368">
+              </picture>
+            </a>
+            <button id="motion-toggle" class="motion-toggle" type="button" aria-label="Pause animation" hidden>
+              <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2.4"/></svg>
+              <svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14l11-7z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="citation">
+            <h3 id="wam-title"><a href="https://ChaiYing1.github.io/projects/GAF-WAM/" target="_blank" rel="noopener">GAF-WAM: Geometry-Aligned Features for Direct Geometric Conditioning within the Action Expert in <span class="together">World Action Models</span></a></h3>
+            <p class="authors"><strong>Ying Chai*</strong>, <span>Chenghong Li*</span>, <span>Yu Li</span>, <span>Rong Zhang</span>, <span>Yushuo Chen</span>, <span>Kaida Shi</span>, <span>Wei Min</span>, <span>Yebin Liu</span> <span class="together">(* equal contribution)</span></p>
+            <p class="venue">arxiv 2026.</p>
+          </div>
+          <div class="resources">
+            <a href="https://arxiv.org/abs/2612.28387" target="_blank" rel="noopener" aria-label="GAF-WAM paper">Paper<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://ChaiYing1.github.io/projects/GAF-WAM/" target="_blank" rel="noopener" aria-label="GAF-WAM project">Project<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/ChaiYing1/GAF_WAM" target="_blank" rel="noopener" aria-label="GAF-WAM code">Code<svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </article>
+      </section>
 
-					<p style="margin-top: 3mm;margin-bottom: -0.8mm"><font face="Calibri" style="font-size: 14pt;" >&nbsp; Ph.D. student </font></p>
-					<p style="margin-top: -0.8mm;margin-bottom: -0.8mm"><font face="Calibri" style="font-size: 14pt;">&nbsp; Tsinghua University</font></p>
-					<p style="margin-top: -0.8mm;margin-bottom: 3mm"><font face="Calibri" style="font-size: 14pt;">&nbsp; Beijing, China</font></p>
-
-					<p style="margin-top: 3mm;margin-bottom: -0.8mm"><font face="Calibri" style="font-size: 14pt;">&nbsp; <b>Email</b>:chaiy25@mails.tsinghua.edu.cn</font></p>
-					&nbsp;
-					<a href="https://scholar.google.com/citations?user=z9-zjGMAAAAJ" style="font-size: 14pt;"><b>Google Scholar</b></a> &bull;
-					<a href="https://github.com/ChaiYing1" style="font-size: 14pt;"><b>GitHub</b></a> &bull;
-					<a href="./figs/wechat.jpg" target="_blank" style="font-size: 14pt;"><b>WeChat</b></a> &bull;
-				</td>
-
-			</tr>
-		</tbody>
-	</table>
-
-<table style="margin-left: 55px;margin-right: 55px">
-		<tbody>
-			<td>
-				<td style="border-style: none; border-width: medium;">
-					<p style="margin-top: 3px; margin-bottom: 3px;"><font face="Calibri" style="font-size: 13pt;">
-						<br>I am a 2nd-year Ph.D. student from Tsinghua University, advised by Prof. <a href="https://liuyebin.xyz/"><b>Yebin Liu</b></a>. Previously, I received my bachlor's degree at Nankai University.
-
-						My research spans embodied AI, robotics, 3D vision and video generation. I am particularly interested in exploring <b>action representations</b> and how they can be more effectively integrated with vision inputs, with a recent focus on studying <b>World Action Models</b> for embodied AI systems.
-						<br>
-						<br>
-					</font></p>
-				</td>
-			</td>
-		</tbody>
-</table>
-
-<p style="margin-left: 60px;margin-top: -30px"><b><font size="5"><br>
-		News</font></b></p>
-		<font style="font-size: 14pt; line-height: 1.25;">
-			<ul style="margin-left: 60px;margin-top: -10px">
-				<li>[January, 2026] <b>GAF</b> accepted to <b>ICRA 2026</b>!</li>
-			</ul>
-		</font>
-<table style="width:80%;margin-left: 55px;">
-	<tbody>
-	<tr>
-		<p style="margin-left: 60px;margin-bottom: -10px"><b><font size="5">
-			
-
-		Publications and Manuscripts</font></b></p>
-	</tr>
-
-	<tr align="left">
-	<td width="20%" valign="top"><p><img src="./figs/GAF.jpg" width="240" alt="GAF"  align="top"></p></td>
-	<td width="80%" valign="top"><p style="font-size: 14pt;line-height: 1.2;width: 14cm; margin-left: 10px">
-		<strong >GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation</strong><br>
-					<span style="text-decoration: underline">Ying Chai*</span>, Litao Deng*, Ruizhi Shao, Jiajun Zhang, Kangchen Lv, Liangjun Xing, Xiang Li, Hongwen Zhang, Yebin Liu (* equal contribution)<br>
-				<em>International Conference on Robotics & Automation (<b>ICRA</b>)</em>, 2026. <br>
-		<a href="https://arxiv.org/abs/2506.14135"><b>Paper</b></a> |
-		<b><a href="https://ChaiYing1.github.io/projects/GAF/">Project</a></b> |
-		<b><a href="https://github.com/ChaiYing1/GAF">Code</a></b> |
-		</p></td></tr>
-
-	<tr align="left">
-	<td width="20%" valign="top"><p><img src="./figs/GAF-WAM.png" width="240" alt="GAF-WAM"  align="top"></p></td>
-	<td width="80%" valign="top"><p style="font-size: 14pt;line-height: 1.2;width: 14cm; margin-left: 10px">
-		<strong >GAF-WAM: Geometry-Aligned Features for Direct Geometric Conditioning within the Action Expert in World Action Models</strong><br>
-					<span style="text-decoration: underline">Ying Chai*</span>, Chenghong Li*, Yu Li, Rong Zhang, Yushuo Chen, Kaida Shi, Wei Min, Yebin Liu (* equal contribution)<br>
-				<em>arxiv</em> 2026. <br>
-		<a href="https://arxiv.org/abs/2612.28387"><b>Paper</b></a> |
-		<b><a href="https://ChaiYing1.github.io/projects/GAF-WAM/">Project</a></b> |
-		<b><a href="https://github.com/ChaiYing1/GAF_WAM">Code</a></b> |
-		</p></td></tr>
-
-</table>
-
-<p style="margin-left: 60px;margin-top: -30px"><b><font size="5"><br>
-		Honors and Awards</font></b></p>
-		<font style="font-size: 14pt; line-height: 1.25;">
-			<ul style="margin-left: 60px;margin-top: -10px">
-				<li>China National Scholarship (highest scholarship given by the government of China), Nankai University, 2024.</li>
-				<li>China National Scholarship (highest scholarship given by the government of China), Nankai University, 2023.</li>
-				<li>RoboCup@Home Education 3rd Place & Best Paper Award, 2023.</li>	
-			</ul>
-		</font>
-
-<br>
-
-<hr style="width:80%; margin: 40px auto 20px auto; border: 0; border-top: 1px solid #eeeeee;">
-<p align="center" style="font-size: 10pt; color: gray; margin-bottom: 20px;">
-    Last update on May 2026. 
-    The website template was adapted from <a href="https://dsaurus.github.io/saurus/" target="_blank" style="color: gray; text-decoration: underline;">saurus</a>.
-</p>
-
+      <section id="honors" aria-labelledby="honors-heading">
+        <h2 id="honors-heading">Honors and Awards</h2>
+        <ul>
+          <li>China National Scholarship (highest scholarship given by the government of China), <span class="together">Nankai University, <em>2024.</em></span></li>
+          <li>China National Scholarship (highest scholarship given by the government of China), <span class="together">Nankai University, <em>2023.</em></span></li>
+          <li>RoboCup@Home Education 3rd Place &amp; Best Paper Award, <em>2023.</em></li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <img class="mark" src="figs/mark.svg" width="42" height="36" alt="">
+      <p>Last update on December 2026.</p>
+      <a href="#top" class="back" aria-label="Back to top">
+        <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M13 24V2m-10 10L13 2l10 10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </a>
+    </footer>
+  </div>
+  <dialog id="wechat" aria-labelledby="wechat-label">
+    <div class="dialog-heading">
+      <h2 id="wechat-label">WeChat</h2>
+      <form method="dialog"><button aria-label="Close" autofocus>&#215;</button></form>
+    </div>
+    <img src="figs/wechat.jpg" width="1056" height="1441" alt="WeChat QR code" loading="lazy">
+  </dialog>
 </body>
 </html>
