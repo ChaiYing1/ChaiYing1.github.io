@@ -15,7 +15,7 @@ h1,h2,h3,p,figure{margin:0}
 .wrap{width:var(--wrap);margin:auto}
 .skip{position:fixed;left:10px;top:-70px;z-index:50;background:var(--mint);color:#000;padding:12px}
 .skip:focus{top:6px;color:#000}
-.top,.wordmark,nav,.demo,.actions,.button,.player,.people,.timeline,.watch,footer,.film-head,.task-meta,.heading,.pathway{display:flex;align-items:center}
+.top,.wordmark,nav,.demo,.actions,.button,.player,.timeline,.watch,footer,.film-head,.task-meta,.heading,.pathway{display:flex;align-items:center}
 .top{height:clamp(74px,6.25vw,100px);justify-content:space-between;border-bottom:1px solid #253034;position:relative;z-index:8}
 .wordmark{font:bold clamp(24px,2vw,32px)/1 Arial,sans-serif;letter-spacing:-.055em;gap:12px}
 .wordmark img{width:1.53em}
@@ -48,12 +48,8 @@ nav .here:after{content:"";position:absolute;width:5px;height:5px;border-radius:
 .button:hover,.demo:hover,.watch:hover,.picker select:hover{border-color:var(--mint)}
 .primary:hover,.round:hover{background:#a0ffe1;color:#07140f}
 .start,.round,.down,#close{display:grid;place-items:center;border-radius:50%}
-.people{min-height:clamp(125px,9.2vw,151px);border-top:1px solid #364449;justify-content:space-between;padding:28px 0 36px;position:relative;gap:18px}
-.names,.schools{display:flex;flex-wrap:wrap;gap:.4em 1.4em;align-items:baseline;font-size:clamp(1rem,1.28vw,1.3rem);letter-spacing:-.012em;font-weight:600}
-.names span{white-space:nowrap}
 sup{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
-.schools{margin-top:14px;color:var(--quiet);font-weight:400;font-size:clamp(.94rem,1.14vw,1.15rem);letter-spacing:0;gap:.4em 1.75em}
-.down{width:46px;height:46px;flex:none;border:1px solid #47555d;color:var(--mint)}
+.down{position:absolute;bottom:18px;right:0;width:40px;height:40px;border:1px solid #47555d;color:var(--mint)}
 .down:hover{border-color:var(--mint);transform:translateY(3px)}
 .band{background:var(--surface);border-block:1px solid #243136}
 .band,.part{padding-block:clamp(76px,6.8vw,128px)}
@@ -68,7 +64,6 @@ h3{letter-spacing:-.028em;font-size:clamp(1.3rem,1.83vw,2rem);font-weight:600}
 .media,.lab-player{background:var(--bg);overflow:hidden;position:relative;border-radius:7px;aspect-ratio:16/9;width:100%}
 .media img,video{display:block;width:100%;height:100%;object-fit:contain}
 figcaption{color:var(--sub);font-size:clamp(1rem,1.3vw,1.27rem);line-height:1.48;margin-top:21px;text-wrap:pretty}
-
 .round{width:48px;height:48px;flex:none}
 output{font:1rem var(--mono);white-space:nowrap}
 input[type=range]{flex:1;min-width:0;margin:0;appearance:none;height:40px;background:transparent;cursor:ew-resize}
@@ -117,28 +112,21 @@ dialog::backdrop{background:#020607e8;backdrop-filter:blur(9px)}
 body:has(dialog[open]){overflow:hidden}
 @media(min-width:921px){.pair{grid-column:1/span 2}}
 @media(max-width:1120px){
- .names{gap:.4em 1em}.schools{gap:.5em 1em}.people{padding-block:27px}
-
  .intro{padding-bottom:4%}.data{gap:5%}
-
  .player{bottom:10%}
-
  .lab{grid-template-columns:1.45fr 1fr;align-items:start}
  #tasks button{padding:11px 0}.bar b{min-width:122px}
-
 }
 @media(max-width:920px){
  nav{gap:19px;font-size:.94rem}.top .demo{padding-inline:15px}.top .demo span{display:none}
 .task-meta{font-size:.79rem}
 .subtitle{max-width:330px}.title{font-size:1.93rem}.big{font-size:8rem}.intro{padding-bottom:0}
 .pair{column-gap:16px}
-
 .watch{align-self:end}
  .data{gap:32px}.lab{grid-template-columns:1fr;gap:20px}
  #tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;border:none}
  #tasks button{display:block;font-size:1.08rem}
  #tasks button img{width:100%;margin-bottom:14px}#tasks button span{display:block;margin:5px 0}
-
 }
 @media(max-width:760px){
  .wrap{width:89%}.top{height:68px}
@@ -156,12 +144,8 @@ body:has(dialog[open]){overflow:hidden}
  .subtitle{font-size:clamp(1rem,4.35vw,1.18rem);margin:13px 0 0;max-width:380px}
  .on-wide{display:none}.actions{margin:23px 0 0;gap:12px}
  .button{width:138px;font-size:1rem;height:48px}
-
-
-
 .task-meta{font-size:.71rem;gap:7px}.task-meta b{width:18px}
  .player{right:5.5%;bottom:4%;gap:11px}.chapters button{width:clamp(20px,6.8vw,34px)}.count{font-size:.76rem}
- .people{padding:24px 0 32px}.names{gap:.48em 1.1em;font-size:.94rem;line-height:1.36}.schools{display:grid;font-size:.88rem;margin-top:19px}
  .down{display:none}
  .band,.part{padding-block:62px}.kicker:not(.pathway){margin-bottom:16px}
  h2{font-size:clamp(2rem,8.55vw,3.4rem)}
