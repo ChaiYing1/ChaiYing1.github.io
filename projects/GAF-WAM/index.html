@@ -10,13 +10,15 @@
 <link rel="preload" href="static/images/cloud.webp" as="image">
 <link rel="stylesheet" href="static/css/style-v9.css">
 <style>
+.authors a[href]{text-decoration:underline 1px #8fd8ffb3;text-underline-offset:.2em}
+.authors a[href]:is(:hover,:focus-visible){text-decoration-color:var(--ice)}
 #film-body #demo-video:not(:fullscreen){height:auto;aspect-ratio:16/9;max-height:calc(92dvh - 74px);cursor:auto}
 @media (min-width:801px) and (max-width:980px){
  #nav{gap:clamp(12px,calc(6vw - 36px),22px);font-size:.94rem}
  .actions .pill{min-width:0;padding-inline:clamp(12px,calc(3vw - 12px),16px)}
 }
 </style>
-<script defer src="static/js/examples-v9.js"></script>
+<script defer src="static/js/examples-v9.js?v=2"></script>
 <script defer src="static/js/fold-previews-v4.js"></script>
 <script defer src="static/js/links.js"></script>
 <script defer src="static/js/playback-v9.js"></script>
