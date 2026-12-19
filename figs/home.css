@@ -219,15 +219,15 @@ h1 em { letter-spacing: -.0228em; }
 #publications h2, #honors h2 { padding: 1.95rem 0 1.42rem; }
 article {
   display: grid;
-  grid-template-columns: 26.65% minmax(0, 1fr) 10.8%;
-  column-gap: 3.1%;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: .85rem 3.1%;
   padding: 1.8rem 0;
   min-height: 14.9rem;
   align-items: center;
   border-top: 1px solid var(--rule);
 }
 article + article { padding-block: 2.2rem; }
-.thumbnail { position: relative; }
+.thumbnail { position: relative; grid-row: span 2; }
 .thumbnail a {
   display: block;
   overflow: hidden;
@@ -266,12 +266,13 @@ h3 { font: 500 clamp(1.46rem, 1.98vw, 1.78rem)/1.19 var(--serif); letter-spacing
 .authors span, .authors strong { white-space: nowrap; }
 .authors { text-wrap: balance; }
 .venue { margin-top: .95rem; font-size: 1.2rem; line-height: 1.2; letter-spacing: -.01em; font-style: italic; color: var(--accent); }
-.resources { display: grid; }
+.resources { display: flex; gap: 2rem; }
 .resources a {
   justify-content: space-between;
+  gap: 1rem;
   border-bottom: 1px solid var(--rule);
-  padding: .64rem .12rem .62rem 0;
-  font-size: 1.0625rem;
+  padding: .28rem 0;
+  font-size: 1rem;
 }
 #honors { border-block: 1px solid var(--ink); }
 #honors ul {
@@ -317,10 +318,6 @@ body:has(dialog[open]) { overflow: hidden; }
   nav { gap: 3.6vw; }
   #news { grid-template-columns: 18% 21% 1fr; }
   #news time { font-size: .89rem; }
-  article { grid-template-columns: 30% minmax(0, 1fr); row-gap: .85rem; }
-  .thumbnail { grid-row: span 2; }
-  .resources { display: flex; gap: 2rem; }
-  .resources a { gap: 1rem; padding: .28rem 0; font-size: 1rem; }
   .authors { font-size: 1rem; }
   .venue { font-size: 1.1rem; }
 }
