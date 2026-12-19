@@ -1,260 +1,404 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="description"
-        content="GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation (ICRA 2026)">
-  <meta name="keywords" content="ICRA 2026, world model, manipulation, Gaussian, GAF, 4D">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GAF (ICRA 2026)</title>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d10">
+<title>GAF ( ICRA 2026 )</title>
+<meta name="description" content="GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation (ICRA 2026)">
+<meta name="keywords" content="ICRA 2026, world model, manipulation, Gaussian, GAF, 4D">
+<link rel="canonical" href="https://chaiying1.github.io/projects/GAF/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GAF ( ICRA 2026 )">
+<meta property="og:description" content="GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation (ICRA 2026)">
+<meta property="og:url" content="https://chaiying1.github.io/projects/GAF/">
+<meta name="citation_title" content="GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation">
+<meta name="citation_author" content="Ying Chai">
+<meta name="citation_author" content="Litao Deng">
+<meta name="citation_author" content="Ruizhi Shao">
+<meta name="citation_author" content="Jiajun Zhang">
+<meta name="citation_author" content="Kangchen Lv">
+<meta name="citation_author" content="Liangjun Xing">
+<meta name="citation_author" content="Xiang Li">
+<meta name="citation_author" content="Hongwen Zhang">
+<meta name="citation_author" content="Yebin Liu">
+<meta name="citation_conference_title" content="2026 IEEE International Conference on Robotics and Automation (ICRA)">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_firstpage" content="17580">
+<meta name="citation_lastpage" content="17587">
+<meta name="citation_doi" content="10.1109/ICRA57385.2026.11697292">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2506.14135v5">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/splats/lift_lid-8.js" as="script">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="diagrams.css">
+<link rel="stylesheet" href="viewer.css">
+<script src="main.js" defer></script>
+<script src="soft.js" defer></script>
+<script src="renderer.js" defer></script>
+<script src="field.js" defer></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3v18l15-9Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8z M14 2v6h6M8 12h8m-8 4h6"/></symbol>
+  <!-- GitHub Octicons mark-github-16, see assets/octicons-LICENSE.txt -->
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></symbol>
+ </defs>
+</svg>
+<a class="skip" href="#intro">Skip to introduction</a>
+<main>
+<section class="opening" id="overview" aria-label="Overview">
+<header class="top wrap">
+ <a class="wordmark" href="#overview"><img src="assets/mark.svg" width="43" height="36" alt="">GAF</a>
+ <nav aria-label="Sections" id="nav"><a href="#overview" class="here">Overview</a><a href="#intro">Intro</a><a href="#method">Method</a><a href="#results">Simulation</a><a href="#real-world">Real world</a></nav>
+ <a href="#citation" class="cite-link">Citation</a>
+ <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+</header>
+<div class="stage">
+ <div class="intro">
+  <div class="kicker pathway" aria-label="Vision to 4D to action">Vision <i></i> 4D <i></i> Action</div>
+  <h1><span class="big">GAF<span class="sr-only">:</span></span> <span class="title">Gaussian Action Field</span> <span class="subtitle">as a 4D Representation for Dynamic World<br class="on-wide"> Modeling in Robotic Manipulation</span></h1>
+  <p class="venue">
+   <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+    <g id="laurel">
+     <path d="M14.8 28C5.4 25.1 2 17 6.1 8.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+     <path d="M5.6 9.7Q5 5.4 10.4 3.1Q9.7 8.6 5.6 9.7M4.5 15Q.6 13.7 1.2 8.2Q5 10.5 4.5 15M5.8 21Q1.5 21 .1 15.6Q4.8 16.5 5.8 21M10.1 25.8Q5.5 27.3 2.7 22.5Q7 21.8 10.1 25.8M5.1 16Q4.4 11.7 8.8 10.1Q8.4 14.3 5.1 16M6.6 21.3Q5 17.3 8.6 14.9Q9.2 18.8 6.6 21.3M11.3 25.9Q7.7 23.6 9.6 19.7Q12.2 22.5 11.3 25.9"/>
+    </g>
+    <use href="#laurel" transform="translate(32 0) scale(-1 1)"/>
+    <path d="m11.9 14.9 2.8 2.8 5.6-6.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <span>Accepted to <strong>ICRA 2026</strong></span>
+  </p>
+  <div class="actions">
+   <a href="https://arxiv.org/abs/2506.14135" target="_blank" rel="noopener noreferrer" class="button primary" aria-label="Paper on arXiv"><svg class="icon"><use href="#i-file"/></svg>Paper</a>
+   <a class="button" id="demo" href="video/demo.mp4" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>Demo</a>
+   <a href="https://github.com/ChaiYing1/GAF" target="_blank" rel="noopener noreferrer" class="button" aria-label="Code on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
+  </div>
+ </div>
+ <div class="gs-viewer" id="viewer" role="group" aria-label="Paired 3D Gaussian viewer">
+  <div class="gs-tools">
+   <div class="picker"><select id="task" aria-label="Choose an RLBench task">
+    <option value="lift_lid">Lift Lid Up</option><option value="close_microwave">Close Microwave</option>
+    <option value="close_grill">Close Grill</option><option value="close_laptop">Close Laptop</option><option value="toilet_seat_down">Toilet Seat Down</option>
+   </select><svg class="icon"><use href="#i-chevron"/></svg></div>
+   <span class="gs-hint"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10.5" ry="4.6" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2.2"/><path d="M8 5a8 8 0 0 1 12 7M16 19A8 8 0 0 1 4 12"/></svg>Drag to rotate</span>
+   <button id="home" title="Reset view" aria-label="Reset 3D view"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+   <button id="expand" title="Expand comparison" aria-label="Expand comparison" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </div>
+  <div class="gs-panes">
+   <div class="gs-pane">
+    <h2>Current Scene <i>t</i></h2>
+    <canvas id="now" tabindex="0" aria-label="Current 3D Gaussian reconstruction. Drag or use arrow keys to rotate both views."></canvas>
+   </div>
+   <div class="gs-pane future">
+    <h2>Future Prediction <i>t + Δt</i></h2>
+    <canvas id="future" tabindex="0" aria-label="Predicted 3D Gaussians from this same observation. Drag or use arrow keys to rotate both views."></canvas>
+   </div>
+   <div role="status" class="gs-status" id="loadStatus">Loading 3D Gaussians…</div>
+  </div>
+  <div class="gs-timeline">
+   <button id="sync" class="round" title="Play sequence" aria-label="Play paired frames"><svg class="icon"><use href="#i-play"/></svg></button>
+   <div class="gs-track"><div id="marks" aria-hidden="true"></div><input id="frame" type="range" min="1" max="10" step="1" value="9" aria-label="Observation time"></div>
+   <output id="time" for="frame">09 / 10</output>
+  </div>
+ </div>
+</div>
+<div class="people wrap">
+ <div>
+  <p class="names">
+   <span><a href="https://chaiying1.github.io/" target="_blank" rel="noopener noreferrer">Ying Chai</a><sup>1*</sup></span>
+   <span>Litao Deng<sup>2,3*</sup></span>
+   <span><a href="https://dsaurus.github.io/saurus/" target="_blank" rel="noopener noreferrer">Ruizhi Shao</a><sup>1</sup></span>
+   <span>Jiajun Zhang<sup>1</sup></span>
+   <span>Kangchen Lv<sup>1</sup></span>
+   <span>Liangjun Xing<sup>1</sup></span>
+   <span><a href="https://sites.google.com/view/homepageoflixiang?pli=1&amp;authuser=0" target="_blank" rel="noopener noreferrer">Xiang Li</a><sup>1†</sup></span>
+   <span><a href="https://zhanghongwen.cn/" target="_blank" rel="noopener noreferrer">Hongwen Zhang</a><sup>2†</sup></span>
+   <span><a href="https://liuyebin.xyz/" target="_blank" rel="noopener noreferrer">Yebin Liu</a><sup>1†</sup></span>
+  </p>
+  <p class="schools"><span><sup>1</sup> Tsinghua University</span><span><sup>2</sup> Beijing Normal University</span><span><sup>3</sup> Shadow AI</span><span>* Equal contribution</span><span>† Corresponding author</span></p>
+ </div>
+ <a class="down" href="#intro" aria-label="Read introduction"><svg class="icon"><use href="#i-chevron"/></svg></a>
+</div>
+</section>
+<section id="intro" class="band gf-intro" aria-labelledby="gf-why">
+  <svg class="gf-defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gf-alloy" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="#f6fafb"/><stop offset=".46" stop-color="#c7d5da"/><stop offset="1" stop-color="#617983"/>
+      </linearGradient>
+      <linearGradient id="gf-joint" x1="0" y1="0" x2=".66" y2="1">
+        <stop stop-color="#506670"/><stop offset="1" stop-color="#1b2b33"/>
+      </linearGradient>
+      <linearGradient id="gf-mesh" x1="0" y1="0" x2=".87" y2="1">
+        <stop stop-color="#79f5ce" stop-opacity=".33"/><stop offset="1" stop-color="#79f5ce" stop-opacity=".05"/>
+      </linearGradient>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-3 publication-title" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-            GAF: Gaussian Action Field as a 4D Representation for Dynamic World Modeling in Robotic Manipulation
-          </h1>
-          <div class="is-size-4"><b style="color: #e74c3c;">Accepted to ICRA 2026</b></div>
-
-          
-          <div class="is-size-5 publication-authors" style="font-weight: bold;">
-            <span class="author-block"><a href="https://ChaiYing1.github.io">Ying Chai*</a><sup>1</sup>,</span>
-            <span class="author-block">Litao Deng*<sup>2,3</sup>,</span>
-            <span class="author-block"><a href="https://dsaurus.github.io/saurus/">Ruizhi Shao</a><sup>1</sup>,</span>
-            <span class="author-block">Jiajun Zhang<sup>1</sup>,</span>
-            <span class="author-block">Kangchen Lv<sup>1</sup>,</span>
-            <span class="author-block">Liangjun Xing<sup>1</sup>,</span>
+      <pattern id="gf-lines" patternUnits="userSpaceOnUse" width="16" height="8">
+        <path d="M0 0L16 8M0 8L16 0" stroke="#55747e" fill="none" stroke-width=".7"/>
+      </pattern>
+      <g id="gf-block">
+        <path d="M0 0 10-4 20 0 10 4Z" fill="#ffd48f"/><path d="M0 0 10 4V15L0 11Z" fill="#eba849"/><path d="M10 4 20 0V11L10 15Z" fill="#a16a2a"/>
+      </g>
+      <g id="gf-pivot">
+        <circle r="8" fill="url(#gf-alloy)" stroke="#2f474e" stroke-width=".7"/>
+        <circle r="5.5" fill="url(#gf-joint)" stroke="#b7c5c8" stroke-width=".65"/>
+        <circle r="2.8" fill="#8296a1"/>
+      </g>
+      <g id="gf-arm-base">
+        <path d="M6 57 8 49 15 44 23 45 31 49 32 57Z" fill="url(#gf-alloy)"/>
+        <path d="M5 55h28v4H5Z" fill="url(#gf-joint)"/>
+        <path d="M19 47 12 27 31 10" fill="none" stroke="#627681" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 47 11 25 30 9" fill="none" stroke="url(#gf-alloy)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#gf-pivot" x="18" y="46"/><use href="#gf-pivot" x="12" y="26"/>
+      </g>
+      <g id="gf-arm-end">
+        <path d="M31 10 60 20V27" fill="none" stroke="url(#gf-alloy)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <use href="#gf-pivot" x="31" y="10"/><use href="#gf-pivot" x="60" y="20"/>
+        <rect x="49" y="27" width="22" height="7" rx="2.6" fill="url(#gf-alloy)"/>
+        <path d="M51 34v8h3M69 34v8h-3" stroke="#c4d5d9" stroke-width="2.7" fill="none"/>
+      </g>
+      <g id="gf-arm"><use href="#gf-arm-base"/><use href="#gf-arm-end"/></g>
+      <g id="gf-gripper">
+        <path d="M-8-21v-13H8v13" fill="url(#gf-joint)"/>
+        <rect x="-14" y="-24" width="28" height="10" rx="4" fill="url(#gf-alloy)"/>
+        <rect x="-22" y="-16" width="44" height="14" rx="5" fill="url(#gf-alloy)"/>
+        <rect x="-12" y="-13" width="24" height="6" rx="3" fill="#738690"/>
+        <path d="M-17-2V17l5 4M17-2V17l-5 4" fill="none" stroke="#9dafb7" stroke-width="6.5" stroke-linejoin="round"/>
+        <path d="M-12 15v8M12 15v8" fill="none" stroke="#465c67" stroke-width="4"/>
+      </g>
+      <g id="gf-outline">
+        <path d="M-8-34H8v10h3q3 0 3 3v5h4q4 0 4 4v6q0 4-4 4h-36q-4 0-4-4v-6q0-4 4-4h4v-5q0-3 3-3h3Z M-19-2V18l8 5v-8l-3-2V-2Z M19-2V18l-8 5v-8l3-2V-2Z" fill="url(#gf-mesh)" stroke="#79f5ce" stroke-width="1.4"/>
+        <path d="M-14-16H14M-13-9H13M-8-24H8M0-24V-2" fill="none" stroke="#79f5ce" stroke-width="1" opacity=".67"/>
+      </g>
+      <g id="gf-floor">
+        <path d="M1 50 42 30 90 50 49 70Z" fill="url(#gf-lines)" stroke="#4c6873" stroke-width=".85"/>
+      </g>
+      <g id="gf-observe">
+        <rect x="3" y="6" width="93" height="63" rx="5" fill="#142128" stroke="#496371"/>
+        <path d="M4 52H95V63Q95 68 90 68H9Q4 68 4 63Z" fill="#25333a"/>
+        <use href="#gf-arm" transform="translate(13 9) scale(.85)"/>
+        <use href="#gf-block" transform="translate(56.5 48.5) scale(.74)"/>
+        <path d="M3 18V11Q3 6 8 6H15M84 6H91Q96 6 96 11V18M96 57V64Q96 69 91 69H84M15 69H8Q3 69 3 64V57" fill="none" stroke="#95aab3" stroke-width="1.8"/>
+      </g>
+      <g id="gf-move">
+        <use href="#gf-block" transform="translate(40 52)"/>
+        <use href="#gf-gripper" transform="translate(50 31) scale(.82)"/>
+        <path d="M21 30v24m-5-6 5 6 5-6M79 30v24m-5-6 5 6 5-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+      <g id="gf-layer">
+        <path d="M0 14 49 0 49 58 0 72Z" fill="url(#gf-mesh)" stroke="#86e5c8" stroke-width="1.45"/>
+        <path d="M0 28.5 49 14.5M0 43 49 29M0 57.5 49 43.5M12.25 10.5V68.5M24.5 7V65M36.75 3.5V61.5" stroke="#79f5ce" opacity=".5" stroke-width=".9"/>
+        <path d="M12.25 25 24.5 21.5V36L12.25 39.5ZM24.5 50.5 36.75 47V61.5L24.5 65Z" fill="#79f5ce" opacity=".62"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="wrap gf-overview">
+    <div class="gf-copy">
+      <p class="kicker">Introduction</p>
+      <h2 id="gf-why">Why model motion?</h2>
+      <p>Consider a robot closing a microwave. Where is the door now, and how will it move as the gripper pushes it?</p>
+      <p>Vision-to-action policies learn scene geometry implicitly. A static 3D representation makes spatial relationships explicit, but leaves the motion of the robot and its surroundings unresolved.</p>
+      <p><strong>Gaussian Action Field</strong> predicts a displacement for each 3D Gaussian. This lets the robot reconstruct the current scene, predict a future scene and estimate an initial action from the gripper’s motion.</p>
+    </div>
+    <figure class="gf-paradigms" aria-label="Schematic comparison of vision-to-action, vision-to-3D-to-action and vision-to-4D-to-action pipelines">
+      <div class="gf-compare gf-compare-head"><span>Policy</span><span>Vision</span><span>Representation</span><span>Action</span></div>
+      <div class="gf-compare">
+        <span>V–A</span>
+        <svg viewBox="0 0 100 76" aria-hidden="true"><use href="#gf-observe"/></svg>
+        <div class="gf-center">
+          <svg viewBox="0 0 100 76" aria-hidden="true">
+            <g stroke="#728b9a" stroke-width="1.05" opacity=".83">
+              <path fill="none" d="M15 12 50 21 84 32 50 55 15 12 50 38 84 32M15 29 50 21 84 47 50 38 15 29 50 55 84 47M15 47 50 21 15 64 50 38 15 47 50 55 15 64"/>
+            </g>
+            <g fill="#acbec9"><circle cx="15" cy="12" r="5"/><circle cx="15" cy="29" r="5"/><circle cx="15" cy="47" r="5"/><circle cx="15" cy="64" r="5"/></g>
+            <g fill="#7895a7"><circle cx="50" cy="21" r="5.1"/><circle cx="50" cy="38" r="5.1"/><circle cx="50" cy="55" r="5.1"/></g>
+            <g fill="#f5c37b"><circle cx="84" cy="32" r="5.1"/><circle cx="84" cy="47" r="5.1"/></g>
+          </svg>
+          <span>Latent features</span>
+        </div>
+        <svg viewBox="0 0 100 76" aria-hidden="true"><use href="#gf-move"/></svg>
+      </div>
+      <div class="gf-compare">
+        <span>V–3D–A</span>
+        <svg viewBox="0 0 100 76" aria-hidden="true"><use href="#gf-observe"/></svg>
+        <div class="gf-center">
+          <svg viewBox="0 0 100 76" aria-hidden="true">
+            <use href="#gf-floor" x="4" y="4"/><use href="#gf-arm" transform="translate(19 3) scale(.89)"/>
+            <use href="#gf-block" transform="translate(65 43) scale(.76)"/>
+          </svg>
+          <span>3D geometry</span>
+        </div>
+        <svg viewBox="0 0 100 76" aria-hidden="true"><use href="#gf-move"/></svg>
+      </div>
+      <div class="gf-compare gf-ours">
+        <span>V–4D–A<small>GAF</small></span>
+        <svg viewBox="0 0 100 76" aria-hidden="true"><use href="#gf-observe"/></svg>
+        <div class="gf-center">
+          <svg viewBox="0 0 100 76" aria-hidden="true">
+            <use href="#gf-floor" x="4" y="4"/>
+            <use href="#gf-arm" transform="translate(19 3) scale(.89)"/>
+            <use href="#gf-block" transform="translate(65 43) scale(.76)"/>
+            <use href="#gf-outline" transform="translate(73 46) scale(.56)"/>
+            <path d="M56 21v19m-4-5 4 5 4-5M90 18V40m-4-5 4 5 4-5" stroke="#79f5ce" stroke-width="1.7" fill="none"/>
+          </svg>
+          <span>Geometry + motion</span>
+        </div>
+        <svg viewBox="0 0 100 76" aria-hidden="true"><use href="#gf-move"/><use href="#gf-outline" transform="translate(50 47) scale(.82)"/></svg>
+      </div>
+      <figcaption class="figure-credit">Adapted from <a class="paper-ref" href="https://arxiv.org/pdf/2506.14135v5#page=1" target="_blank" rel="noopener noreferrer">Fig. 1</a></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="method" class="gf-method" aria-labelledby="gf-how">
+  <div class="wrap part">
+    <p class="kicker">Method</p>
+    <h2 id="gf-how">From vision to action</h2>
+    <p class="lede">GAF reconstructs the scene from two RGB images and the cameras’ intrinsic parameters. A shared vision transformer combines information across views. Three heads predict each Gaussian’s center, appearance parameters and displacement.</p>
+    <figure class="gf-pipe" aria-label="GAF reconstruction and closed-loop action refinement">
+      <div class="gf-flow">
+        <div class="gf-step gf-cameras">
+          <div class="gf-visual"><img src="assets/diagrams/view-a.png" alt="Microwave from camera 1"><img src="assets/diagrams/view-b.png" alt="Microwave from camera 2"></div>
+          <b>Two RGB views</b>
+          <span>Camera intrinsics <i>K</i>₁, <i>K</i>₂</span>
+        </div>
+        <div class="gf-step gf-encoder">
+          <div class="gf-visual">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+              <use href="#gf-layer" x="23" y="8" opacity=".46"/><use href="#gf-layer" x="48" y="14" opacity=".72"/><use href="#gf-layer" x="73" y="20"/>
+              <path d="M22 52 79 66 133 50M22 35 81 49 133 32" fill="none" stroke="#a0ffe5" stroke-dasharray="3 3"/>
+              <g fill="#a0ffe5"><circle cx="22" cy="52" r="2.7"/><circle cx="22" cy="35" r="2.7"/><circle cx="133" cy="50" r="2.7"/><circle cx="133" cy="32" r="2.7"/></g>
+            </svg>
           </div>
-          <div class="is-size-5 publication-authors" style="font-weight: bold;">
-            <span class="author-block"><a href="https://sites.google.com/view/homepageoflixiang">Xiang Li</a><sup>1,&dagger;</sup></span>
-            <span class="author-block"><a href="https://zhanghongwen.cn/">Hongwen Zhang</a><sup>2,&dagger;</sup></span>
-            <span class="author-block"><a href="https://www.liuyebin.com/">Yebin Liu</a><sup>1,&dagger;</sup></span>
+          <b>Shared ViT encoder</b>
+          <span>Cross-view attention</span>
+        </div>
+        <div class="gf-step gf-heads">
+          <div class="gf-visual">
+            <div><span>Center</span><i>μ</i></div>
+            <div><span>Appearance</span><i>f</i></div>
+            <div><span>Motion</span><i>Δμ</i></div>
           </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>Tsinghua University</span>
-            <span class="author-block"><sup>2</sup>Beijing Normal University</span>
-            <span class="author-block"><sup>3</sup>Shadow AI.</span>
+          <b>Prediction heads</b>
+          <span>Per-Gaussian attributes</span>
+        </div>
+        <div class="gf-step gf-prediction">
+          <div class="gf-visual">
+            <svg viewBox="0 0 190 100" aria-hidden="true">
+              <g transform="translate(47 40)"><use href="#gf-gripper"/><use href="#gf-block" x="-10" y="33"/></g>
+              <path d="M94 11V89" stroke="#37555a" stroke-dasharray="3 4"/>
+              <use href="#gf-block" x="132" y="73"/>
+              <g transform="translate(142 58)">
+                <use href="#gf-gripper"/><use href="#gf-outline"/>
+              </g>
+              <path d="M108 27v31m-5-6 5 6 5-6M176 27v31m-5-6 5 6 5-6" fill="none" stroke="#79f5ce" stroke-width="1.7"/>
+            </svg>
           </div>
-
-          <div class="is-size-6 publication-authors" style="font-weight: bold; display: inline;">
-            <sup>*</sup>Equal contributions.
+          <b>Current &amp; future</b>
+          <span class="gf-eqn">{μ, f} &nbsp; <span>{μ + Δμ, f}</span></span>
+        </div>
+        <div class="gf-step gf-icp">
+          <div class="gf-visual">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+              <use href="#gf-gripper" transform="translate(56 42) rotate(-19)" opacity=".47"/>
+              <use href="#gf-outline" transform="translate(103 63) rotate(8)"/>
+              <path d="M44 10 107 29M27 34 84 44M46 67 88 84M71 19 127 50M74 55 112 87" stroke="#83d8be" stroke-dasharray="2 3" fill="none"/>
+              <g fill="#f3c47c"><circle cx="44" cy="10" r="2.5"/><circle cx="27" cy="34" r="2.5"/><circle cx="46" cy="67" r="2.5"/><circle cx="71" cy="19" r="2.5"/><circle cx="74" cy="55" r="2.5"/></g>
+              <g fill="#79f5ce"><circle cx="107" cy="29" r="2.5"/><circle cx="84" cy="44" r="2.5"/><circle cx="88" cy="84" r="2.5"/><circle cx="127" cy="50" r="2.5"/><circle cx="112" cy="87" r="2.5"/></g>
+            </svg>
           </div>
-          <div class="is-size-6 publication-authors" style="display: inline;">
-            <sup>&dagger;</sup>Corresponding author.
+          <b>Align gripper Gaussians</b>
+          <span>ICP estimates rigid motion</span>
+        </div>
+        <div class="gf-step gf-diffusion">
+          <div class="gf-visual">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+              <path d="M13 72 19 19 26 69 32 36 39 54 44 14 51 46 59 27 68 51 76 34 82 55 89 43 97 57 110 60Q136 67 147 23" stroke="#aec1c6" stroke-width="1.4" fill="none" opacity=".49"/>
+              <path d="M13 72C58-42 109 133 147 23" fill="none" stroke="#79f5ce" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="13" cy="72" r="4.4" fill="#f3c47c"/><circle cx="147" cy="23" r="4.4" fill="#79f5ce"/>
+              <path d="M140 59Q126 85 86 85H40m5-5-5 5 5 5" fill="none" stroke="#7d9399" stroke-width="1.5"/>
+            </svg>
           </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2506.14135"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arxiv</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://github.com/ChaiYing1/GAF"
-                   class="external-link button is-normal is-rounded" style="background-color: #6c5ce7; color: white; border: none;">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                </a>
-              </span>
-            </div>
+          <b>Refine the action</b>
+          <span>Visually guided diffusion</span>
+        </div>
+        <div class="gf-step gf-execute">
+          <div class="gf-visual">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+              <use href="#gf-floor" transform="translate(15 1) scale(1.4)"/>
+              <use href="#gf-arm" transform="translate(32 4) scale(1.27)"/>
+              <use href="#gf-block" transform="translate(98 61) scale(1.18)"/>
+              <path d="M128 34v26m-5-7 5 7 5-7" stroke="#79f5ce" stroke-width="2" fill="none"/>
+            </svg>
           </div>
+          <b>Execute &amp; observe</b>
+          <span>Capture the next RGB views</span>
         </div>
       </div>
-    </div>
+      <figcaption>GAF interpolates the gripper motion estimated by ICP to form an initial action sequence. For refinement, the system uses camera extrinsics to render candidate gripper poses on the RGB views. These images guide diffusion. After execution, the robot observes the scene again.<span class="figure-credit">Adapted from <a class="paper-ref" href="https://arxiv.org/pdf/2506.14135v5#page=3" target="_blank" rel="noopener noreferrer">Fig. 2</a> and <a class="paper-ref" href="https://arxiv.org/pdf/2506.14135v5#page=4" target="_blank" rel="noopener noreferrer">Fig. 3</a></span></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section" id="Demo">
-  <div class="container is-max-desktop content has-text-centered">
-    <video controls style="width: 100%; height: auto;">
-      <source src="video/demo.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-  </div>
+<section id="results" class="wrap part">
+ <p class="kicker">Results</p>
+ <h2>Manipulation in simulation</h2>
+ <div class="data">
+ <div><p class="stat">60.4<span>%</span></p><h3>Average success rate</h3><p>Across the nine RLBench tasks in <a class="paper-ref" href="https://arxiv.org/pdf/2506.14135v5#page=5" target="_blank" rel="noopener noreferrer">Table I</a>, GAF exceeds Act3D by 7.3 percentage points.</p></div>
+ <div id="bars" aria-label="Average success rates on RLBench"></div>
+ </div>
+<div class="examples" role="group" aria-label="Supplementary simulation demonstrations">
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Close Microwave" src="assets/rlbench/close_microwave.mp4" poster="assets/rlbench/close_microwave.jpg"></video><figcaption>Close Microwave</figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Lift Lid Up" src="assets/rlbench/lift_lid.mp4" poster="assets/rlbench/lift_lid.jpg"></video><figcaption>Lift Lid Up</figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Close Laptop" src="assets/rlbench/close_laptop_lid.mp4" poster="assets/rlbench/close_laptop_lid.jpg"></video><figcaption>Close Laptop</figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Phone On Base" src="assets/rlbench/phone_on_base.mp4" poster="assets/rlbench/phone_on_base.jpg"></video><figcaption>Phone On Base</figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Turn On Lamp" src="assets/rlbench/lamp_on.mp4" poster="assets/rlbench/lamp_on.jpg"></video><figcaption>Turn On Lamp <span>Extra</span></figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Toilet Seat Down" src="assets/rlbench/toilet_seat_down.mp4" poster="assets/rlbench/toilet_seat_down.jpg"></video><figcaption>Toilet Seat Down</figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Close Grill, clip 1" src="assets/rlbench/close_grill.mp4" poster="assets/rlbench/close_grill.jpg"></video><figcaption>Close Grill <span>Clip 1</span></figcaption></figure>
+<figure><video preload="auto" autoplay muted playsinline loop controls aria-label="Close Grill, clip 2" src="assets/rlbench/close_grill_gt.mp4" poster="assets/rlbench/close_grill_gt.jpg"></video><figcaption>Close Grill <span>Clip 2</span></figcaption></figure>
+</div>
+ <p class="example-note">The eight demonstration clips cover seven tasks. The lamp example is separate from the nine tasks evaluated in Table I.</p>
+ <div class="quality"><h3>Reconstruction and prediction quality</h3>
+  <p>These novel-view synthesis scores come from the three-task averages in <a class="paper-ref" href="https://arxiv.org/pdf/2506.14135v5#page=6" target="_blank" rel="noopener noreferrer">Table II</a> for Close Microwave, Toilet Seat Down and Lift Lid Up. The interactive viewer uses compressed Gaussian data for display.</p>
+  <div class="table-wrap"><table><thead><tr><th>Scene</th><th>Model</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead><tbody>
+   <tr><td>Current</td><td>ManiGaussian</td><td>16.3798</td><td>0.3956</td><td>0.6884</td></tr>
+   <tr><td>Current</td><td>GAF</td><td>27.9183</td><td>0.7820</td><td>0.1310</td></tr>
+   <tr><td>Future</td><td>ManiGaussian</td><td>15.7683</td><td>0.3740</td><td>0.7210</td></tr>
+   <tr><td>Future</td><td>GAF</td><td>26.2994</td><td>0.7596</td><td>0.1453</td></tr>
+  </tbody></table></div>
+ </div>
 </section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Accurate scene perception is critical for vision-based robotic manipulation. 
-            Existing approaches typically follow either a Vision-to-Action (V-A) paradigm, predicting actions directly from visual inputs, 
-            or a Vision-to-3D-to-Action (V-3D-A) paradigm, leveraging intermediate 3D representations. 
-            However, these methods often struggle with action inaccuracies due to the complexity and dynamic nature of manipulation scenes. 
-            In this paper, we adopt a V-4D-A framework that enables direct action reasoning from motion-aware 4D representations via a Gaussian Action Field (GAF). 
-            GAF extends 3D Gaussian Splatting (3DGS) by incorporating learnable motion attributes, allowing 4D modeling of dynamic scenes and manipulation actions. 
-            To learn time-varying scene geometry and action-aware robot motion, 
-            GAF provides three interrelated outputs: reconstruction of the current scene, prediction of future frames, and estimation of init action via Gaussian motion. 
-            Furthermore, we employ an action-vision-aligned denoising framework, conditioned on a unified representation that combines the init action and the Gaussian perception, 
-            both generated by the GAF, to further obtain more precise actions. Extensive experiments demonstrate significant improvements, with GAF achieving +11.5385 dB PSNR, 
-            +0.3864 SSIM and -0.5574 LPIPS improvements in reconstruction quality, while boosting the average +7.3% success rate in robotic manipulation tasks over state-of-the-art methods.
-          </p>
-        </div>
-      </div>
-    </div>
+<section id="real-world" class="band">
+ <div class="wrap">
+  <p class="kicker">Real world</p>
+  <h2>On the Franka Emika Panda</h2>
+  <p class="lede">Two fixed RealSense D435i cameras and a wrist-mounted D435i capture RGB images. Select a task to watch a demonstration.</p>
+  <div class="lab">
+   <div class="lab-player"><video id="robot" autoplay muted loop playsinline controls preload="auto" poster="assets/robot/pick_apple.jpg" src="assets/robot/pick_apple.mp4" aria-label="Place Apple"></video><div class="speed">2× speed</div></div>
+   <div><div id="tasks" aria-label="Real-world videos"></div><p class="labnote">Counts show successes out of 10 trials per task. <a class="paper-ref" href="https://arxiv.org/pdf/2506.14135v5#page=7" target="_blank" rel="noopener noreferrer">Table IV</a> also reports 7 of 10 successes for Open Door.</p></div>
   </div>
+ </div>
 </section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column">
-        <h2 class="title is-3">Overview</h2>
-        <div class="content has-text-justified">
-          <img src="./static/images/overview.jpg" alt="UltraHiT Overview" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column">
-        <h2 class="title is-3">Background</h2>
-        <div class="content has-text-justified">
-          <img src="./static/images/background.jpg" alt="Background" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column">
-        <h2 class="title is-3">Method</h2>
-        <div class="content has-text-justified">
-          <img src="./static/images/method.jpg" alt="Method" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column">
-        <h2 class="title is-3">Experiment</h2>
-        <div class="content has-text-justified">
-          <p>
-            GAF rendered image quality is far superior to baseline in either Qualitative images or Quantitative Metrics:  
-          </p>
-          <img src="./static/images/reconstruction.jpg" alt="Experiment 1" style="width: 100%; height: auto; display: block; margin: 0 auto 2rem auto;">
-          <p>
-            Simulation experiments show that our method achieves higher success rates than all baseline approaches, and further exhibits strong spatial generalization and robust multi-task performance.
-          </p>
-          <img src="./static/images/sim.jpg" alt="Experiment 2" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-          <p>
-            GAF can be successfully deployed in real-world environments.
-          </p>
-          <img src="./static/images/realworld.jpg" alt="Experiment 3" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="content">
-        <div style="margin-top: 2rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <h3 class="title is-5" style="margin-bottom: 0;">BibTeX</h3>
-            <button id="copyBibtexBtn" class="button is-small" style="background-color: #667eea; color: white; border: none;">
-              <span class="icon">
-                <i class="fas fa-copy"></i>
-              </span>
-              <span>Copy</span>
-            </button>
-          </div>
-          <pre id="bibtexCode" style="background-color: #f5f5f5; padding: 1rem; border-radius: 4px; overflow-x: auto; position: relative;"><code>@inproceedings{chai2026gaf,
-            title={GAF: Gaussian action field as a 4D representation for dynamic world modeling in robotic manipulation},
-            author={Chai, Ying and Deng, Litao and Shao, Ruizhi and Zhang, Jiajun and Lv, Kangchen and Xing, Liangjun and Li, Xiang and Zhang, Hongwen and Liu, Yebin},
-            booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)},
-            pages={17580--17587},
-            year={2026},
-            organization={IEEE}
-          }</code></pre>
-        </div>
-        <script>
-          document.getElementById('copyBibtexBtn').addEventListener('click', function() {
-            const bibtexText = `@inproceedings{chai2026gaf,
+<section class="wrap part citation" id="citation">
+ <div class="heading"><h2>Citation</h2><button id="copy" class="demo"><svg class="icon"><use href="#i-copy"/></svg><span id="copyLabel" aria-live="polite">Copy BibTeX</span></button></div>
+ <p class="publication-links"><a class="paper-ref" href="https://doi.org/10.1109/ICRA57385.2026.11697292" target="_blank" rel="noopener noreferrer">ICRA 2026 · pp. 17580–17587</a><a class="paper-ref" href="https://arxiv.org/abs/2506.14135v5" target="_blank" rel="noopener noreferrer">arXiv:2506.14135v5</a></p>
+ <pre id="bib">@inproceedings{chai2026gaf,
   title={Gaf: Gaussian action field as a 4d representation for dynamic world modeling in robotic manipulation},
   author={Chai, Ying and Deng, Litao and Shao, Ruizhi and Zhang, Jiajun and Lv, Kangchen and Xing, Liangjun and Li, Xiang and Zhang, Hongwen and Liu, Yebin},
   booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)},
   pages={17580--17587},
   year={2026},
   organization={IEEE}
-}`;
-            navigator.clipboard.writeText(bibtexText).then(function() {
-              const btn = document.getElementById('copyBibtexBtn');
-              const originalHTML = btn.innerHTML;
-              btn.innerHTML = '<span class="icon"><i class="fas fa-check"></i></span><span>Copied!</span>';
-              btn.style.backgroundColor = '#00b894';
-              setTimeout(function() {
-                btn.innerHTML = originalHTML;
-                btn.style.backgroundColor = '#667eea';
-              }, 2000);
-            }).catch(function(err) {
-              console.error('Failed to copy: ', err);
-              alert('Failed to copy BibTeX. Please select and copy manually.');
-            });
-          });
-        </script>
-        <div style="margin-top: 2rem;">
-          <p>
-            This website is licensed under a <a rel="license"
-                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            It borrows the source code of <a
-              href="https://nerfies.github.io/">this website</a>,
-              We sincerely thank <a
-              href="https://keunhong.com/">Keunhong Park</a> for developing and open-sourcing this template.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
+}</pre>
+</section>
+</main>
+<footer class="wrap"><a class="wordmark" href="#overview"><img src="assets/mark.svg" width="38" height="32" alt="">GAF</a><a href="https://arxiv.org/abs/2506.14135" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/ChaiYing1/GAF" target="_blank" rel="noopener noreferrer">Code</a><a href="#overview">Back to top</a></footer>
+<dialog id="film" aria-label="GAF full demonstration"><div class="film-head">Gaussian Action Field<button id="close" aria-label="Close video"><svg class="icon"><use href="#i-close"/></svg></button></div><video preload="none" muted playsinline autoplay loop controls data-src="video/demo.mp4"></video></dialog>
 </body>
 </html>
