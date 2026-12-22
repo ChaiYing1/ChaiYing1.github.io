@@ -26,12 +26,13 @@
       .bio { margin-top: .8rem; line-height: 1.3; }
     }
     .affiliation { font-weight: 700; }
+    .credentials { width: 100%; container: contacts / inline-size; }
     .contact-row {
       display: flex;
       align-items: center;
-      gap: clamp(1rem, 2vw, 2rem);
-      margin-top: .35rem;
-      font: 700 clamp(.9375rem, 1.15vw, 1.0625rem)/1.45 var(--sans);
+      gap: clamp(.75rem, 3.55cqi, 1.8rem);
+      margin-top: .55rem;
+      font: 400 clamp(.875rem, 3.4cqi, 1.1rem)/1.45 var(--sans);
       letter-spacing: -.012em;
       color: var(--accent);
     }
@@ -39,13 +40,19 @@
       display: inline-flex;
       align-items: center;
       gap: .38em;
-      padding: .075rem 0;
+      padding: .15rem 0;
       white-space: nowrap;
     }
     .contact-row svg { width: 1.08em; height: 1.08em; fill: currentColor; }
     .contact-row a:hover, .contact-row a:focus-visible { color: var(--ink); }
-    @media (max-width: 23rem) {
-      .contact-row { font-size: .875rem; gap: 4vw; }
+    @container contacts (width < 26rem) {
+      .contact-row {
+        justify-content: space-between;
+        gap: .4rem;
+        font-size: clamp(.75rem, 3.85cqi, .9375rem);
+      }
+      .contact-row a { flex-direction: column; gap: .22em; }
+      .contact-row svg { width: 1.35em; height: 1.35em; }
     }
   </style>
   <script src="figs/home.js" defer></script>
@@ -103,12 +110,10 @@
             <span>Tsinghua University</span>
           </div>
           <div class="contact-row">
-            <a href="https://scholar.google.com/citations?user=z9-zjGMAAAAJ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-scholar"/></svg>Google Scholar</a>
-            <a href="https://github.com/ChaiYing1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
-            <a href="Ying_Chai_Resume_EN.pdf" target="_blank" rel="noopener" title="CV (PDF)"><svg aria-hidden="true"><use href="#icon-cv"/></svg>CV</a>
-          </div>
-          <div class="contact-row">
             <a href="mailto:chaiy25@mails.tsinghua.edu.cn"><svg aria-hidden="true"><use href="#icon-mail"/></svg>Email</a>
+            <a href="https://github.com/ChaiYing1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
+            <a href="https://scholar.google.com/citations?user=z9-zjGMAAAAJ" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#icon-scholar"/></svg>Google Scholar</a>
+            <a href="Ying_Chai_Resume_EN.pdf" target="_blank" rel="noopener" title="CV (PDF)"><svg aria-hidden="true"><use href="#icon-cv"/></svg>CV</a>
             <a id="wechat-link" href="figs/wechat.jpg" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="wechat"><svg aria-hidden="true"><use href="#icon-wechat"/></svg>WeChat</a>
           </div>
         </div>
